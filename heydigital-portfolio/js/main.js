@@ -1375,3 +1375,18 @@ document.addEventListener('swup:contentReplaced', function () {
         });
     }
 });
+
+/* -------------------------------------------
+Remove distracting native browser tooltip on Cal.com iframe
+------------------------------------------- */
+(function () {
+    function stripCalTooltip() {
+        document.querySelectorAll('iframe[src*="cal.com"][title]').forEach(function (el) {
+            el.removeAttribute('title');
+        });
+    }
+    if (typeof MutationObserver !== 'undefined') {
+        new MutationObserver(stripCalTooltip).observe(document.body, { childList: true, subtree: true });
+    }
+    stripCalTooltip();
+})();
