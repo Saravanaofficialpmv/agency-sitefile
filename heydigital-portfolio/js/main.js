@@ -139,10 +139,11 @@ $(function () {
 
     ***************************/
     $(document).ready(function () {
-        $(".mil-arrow").clone().appendTo(".mil-arrow-place");
-        $(".mil-dodecahedron").clone().appendTo(".mil-animation");
-        $(".mil-lines").clone().appendTo(".mil-lines-place");
-        $(".mil-main-menu ul li.mil-active > a").clone().appendTo(".mil-current-page");
+        $(".mil-arrow-place .mil-arrow").remove();
+        $(".mil-hidden-elements .mil-arrow").first().clone().appendTo(".mil-arrow-place");
+        $(".mil-hidden-elements .mil-dodecahedron").first().clone().appendTo(".mil-animation");
+        $(".mil-hidden-elements .mil-lines").first().clone().appendTo(".mil-lines-place");
+        $(".mil-main-menu ul li.mil-active > a").first().clone().appendTo(".mil-current-page");
     });
     /***************************
 
@@ -796,10 +797,10 @@ $(function () {
         ***************************/
         $(document).ready(function () {
             $(".mil-arrow-place .mil-arrow, .mil-animation .mil-dodecahedron, .mil-current-page a").remove();
-            $(".mil-arrow").clone().appendTo(".mil-arrow-place");
-            $(".mil-dodecahedron").clone().appendTo(".mil-animation");
-            $(".mil-lines").clone().appendTo(".mil-lines-place");
-            $(".mil-main-menu ul li.mil-active > a").clone().appendTo(".mil-current-page");
+            $(".mil-hidden-elements .mil-arrow").first().clone().appendTo(".mil-arrow-place");
+            $(".mil-hidden-elements .mil-dodecahedron").first().clone().appendTo(".mil-animation");
+            $(".mil-hidden-elements .mil-lines").first().clone().appendTo(".mil-lines-place");
+            $(".mil-main-menu ul li.mil-active > a").first().clone().appendTo(".mil-current-page");
         });
         /***************************
 
@@ -1347,7 +1348,10 @@ Ensure .mil-arrow SVG is always present inside .mil-arrow-place
 
     function ensureArrows() {
         document.querySelectorAll('.mil-arrow-place').forEach(function (el) {
-            if (!el.querySelector('.mil-arrow')) {
+            var existing = el.querySelectorAll('.mil-arrow');
+            if (existing.length > 1) {
+                for (var i = 1; i < existing.length; i++) existing[i].remove();
+            } else if (existing.length === 0) {
                 el.insertAdjacentHTML('beforeend', arrowSvg);
             }
         });
