@@ -1360,3 +1360,18 @@ Ensure .mil-arrow SVG is always present inside .mil-arrow-place
     }
     document.addEventListener('swup:contentReplaced', ensureArrows);
 })();
+
+/* -------------------------------------------
+Re-init Cal.com inline embed after Swup navigation
+------------------------------------------- */
+document.addEventListener('swup:contentReplaced', function () {
+    var calEl = document.getElementById('my-cal-inline-30min');
+    if (calEl && typeof window.Cal === 'function' && window.Cal.ns && window.Cal.ns['30min']) {
+        calEl.innerHTML = '';
+        window.Cal.ns['30min']('inline', {
+            elementOrSelector: '#my-cal-inline-30min',
+            config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' },
+            calLink: 'hey-digital/30min'
+        });
+    }
+});

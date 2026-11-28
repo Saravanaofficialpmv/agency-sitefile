@@ -275,83 +275,6 @@
                     </div>
                 </section>
                 <!-- contact and calendar section end -->
-
-                <!-- project brief form -->
-                <section class="mil-soft-bg mil-p-120-90" id="project-brief">
-                    <div class="container">
-                        <div class="row justify-content-between align-items-end mil-mb-60">
-                            <div class="col-lg-7">
-                                <span class="mil-suptitle mil-suptitle-dark mil-up" style="margin-bottom:20px;">Project Brief</span>
-                                <h2 class="mil-up">Prefer to Send <span class="mil-thin">a Brief?</span></h2>
-                            </div>
-                            <div class="col-lg-4 mil-up">
-                                <p style="color:rgba(0,0,0,0.6);margin:0;">Share your scope, timeline, and budget range. We reply with a clear roadmap within 24 hours.</p>
-                            </div>
-                        </div>
-
-                        <div id="hdContactFeedback" role="status" aria-live="polite" style="display:none;padding:16px 20px;border-radius:12px;margin-bottom:24px;font-weight:500;"></div>
-
-                        <form id="hdContactForm" class="row" novalidate>
-                            <!-- Honeypot spam trap -->
-                            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
-
-                            <div class="col-md-6 mil-mb-30">
-                                <label for="hdName" style="display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:#0B0B0B;">Your Name *</label>
-                                <input id="hdName" name="from_name" type="text" required placeholder="Jane Doe" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(0,0,0,0.14);background:#fff;color:#0B0B0B;">
-                            </div>
-                            <div class="col-md-6 mil-mb-30">
-                                <label for="hdEmail" style="display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:#0B0B0B;">Work Email *</label>
-                                <input id="hdEmail" name="from_email" type="email" required placeholder="jane@company.com" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(0,0,0,0.14);background:#fff;color:#0B0B0B;">
-                            </div>
-                            <div class="col-md-4 mil-mb-30">
-                                <label for="hdCompany" style="display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:#0B0B0B;">Company / Brand</label>
-                                <input id="hdCompany" name="company" type="text" placeholder="Acme Studio" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(0,0,0,0.14);background:#fff;color:#0B0B0B;">
-                            </div>
-                            <div class="col-md-4 mil-mb-30">
-                                <label for="hdService" style="display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:#0B0B0B;">Service Required *</label>
-                                <select id="hdService" name="service" required style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(0,0,0,0.14);background:#fff;color:#0B0B0B;">
-                                    <option value="">Select a service...</option>
-                                    <option value="Website">Website / Web App</option>
-                                    <option value="E-Commerce / Shopify">E-Commerce / Shopify</option>
-                                    <option value="Mobile App">Mobile App (Flutter / iOS / Android)</option>
-                                    <option value="Automation / AI">Automation / AI Workflows</option>
-                                    <option value="Digital Marketing">Digital Growth &amp; SEO</option>
-                                    <option value="Branding / Creative">Branding &amp; UI/UX</option>
-                                    <option value="Other">Other</option>
-                                </select>
-                            </div>
-                            <div class="col-md-4 mil-mb-30">
-                                <label for="hdTimeline" style="display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:#0B0B0B;">Timeline</label>
-                                <select id="hdTimeline" name="timeline" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(0,0,0,0.14);background:#fff;color:#0B0B0B;">
-                                    <option value="ASAP">ASAP</option>
-                                    <option value="Within 1 month">Within 1 month</option>
-                                    <option value="1-3 months">1–3 months</option>
-                                    <option value="3-6 months">3–6 months</option>
-                                    <option value="Just exploring">Just exploring</option>
-                                </select>
-                            </div>
-                            <div class="col-md-12 mil-mb-30">
-                                <label for="hdBudget" style="display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:#0B0B0B;">Estimated Budget Range</label>
-                                <select id="hdBudget" name="budget" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(0,0,0,0.14);background:#fff;color:#0B0B0B;">
-                                    <option value="Not sure yet">Prefer to discuss / Not sure yet</option>
-                                    <option value="$500 - $1,500">$500 – $1,500 (₹40k – ₹1.2L)</option>
-                                    <option value="$1,500 - $5,000">$1,500 – $5,000 (₹1.2L – ₹4L)</option>
-                                    <option value="$5,000+">$5,000+ (₹4L+)</option>
-                                </select>
-                            </div>
-                            <div class="col-12 mil-mb-30">
-                                <label for="hdMessage" style="display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:#0B0B0B;">Project Description *</label>
-                                <textarea id="hdMessage" name="message" rows="4" required placeholder="Tell us about your goals, target audience, and what you want to ship..." style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(0,0,0,0.14);background:#fff;color:#0B0B0B;"></textarea>
-                            </div>
-                            <div class="col-12">
-                                <button type="submit" id="hdSubmitBtn" class="mil-button mil-arrow-place">
-                                    <span>Request Project Roadmap</span>
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </section>
-                <!-- project brief form end -->
 <!-- footer -->
                 <footer class="mil-dark-bg">
                     <div class="mi-invert-fix">
@@ -362,7 +285,7 @@
                                     <div class="mil-muted mil-logo mil-up mil-mb-30">HeyDigital</div>
 
                                     <p class="mil-light-soft mil-up mil-mb-30">Build with Purpose — Digital Products Built to Scale.</p>
-                                    <a href="#project-brief" class="mil-button mil-arrow-place"><span>Send a Brief</span></a>
+                                    <a href="#booking-widget" class="mil-button mil-arrow-place"><span>Book a 30-Min Call</span></a>
 
                                 </div>
                                 <div class="col-md-7 col-lg-6">
@@ -621,66 +544,6 @@
     <script src="js/plugins/ScrollTo.min.js"></script>
     <!-- ashley js -->
     <script src="js/main.js"></script>
-
-    <!-- Project Brief Form Handler (EmailJS + Validation + Honeypot + GA4) -->
-    <script type="text/javascript">
-      (function () {
-        var form = document.getElementById('hdContactForm');
-        if (!form) return;
-        var started = false;
-        form.addEventListener('focusin', function () {
-          if (!started) {
-            started = true;
-            if (typeof gtag === 'function') gtag('event', 'contact_form_start');
-          }
-        });
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var feedback = document.getElementById('hdContactFeedback');
-          var btn = document.getElementById('hdSubmitBtn');
-          var gotcha = form.querySelector('input[name="_gotcha"]');
-          if (gotcha && gotcha.value) return;
-
-          var name = document.getElementById('hdName').value.trim();
-          var email = document.getElementById('hdEmail').value.trim();
-          var service = document.getElementById('hdService').value;
-          var message = document.getElementById('hdMessage').value.trim();
-
-          if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !service || !message) {
-            feedback.style.display = 'block';
-            feedback.style.background = '#fee2e2';
-            feedback.style.color = '#991b1b';
-            feedback.textContent = 'Please complete all required fields with a valid work email.';
-            return;
-          }
-
-          if (typeof gtag === 'function') gtag('event', 'contact_form_submit', { service_type: service });
-          btn.disabled = true;
-          btn.querySelector('span').textContent = 'Sending...';
-
-          var sendPromise = (typeof emailjs !== 'undefined')
-            ? emailjs.sendForm('service_hw64ngm', 'template_7fw0alk', form)
-            : Promise.reject(new Error('EmailJS unavailable'));
-
-          sendPromise.then(function () {
-            feedback.style.display = 'block';
-            feedback.style.background = '#dcfce7';
-            feedback.style.color = '#166534';
-            feedback.textContent = 'Thank you! Your project brief has been received. We will reply within 24 hours.';
-            if (typeof gtag === 'function') gtag('event', 'contact_form_success', { service_type: service });
-            form.reset();
-          }).catch(function () {
-            feedback.style.display = 'block';
-            feedback.style.background = '#fef3c7';
-            feedback.style.color = '#92400e';
-            feedback.innerHTML = 'We could not submit via the form right now. Please email <a href="mailto:support@heydigital.work" style="color:#92400e;font-weight:700;">support@heydigital.work</a> or message us on WhatsApp.';
-          }).finally(function () {
-            btn.disabled = false;
-            btn.querySelector('span').textContent = 'Request Project Roadmap';
-          });
-        });
-      })();
-    </script>
 </body>
 
 </html>
