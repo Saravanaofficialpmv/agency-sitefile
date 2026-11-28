@@ -21,7 +21,7 @@ $(function () {
     const options = {
         containers: ['#swupMain', '#swupMenu'],
         animateHistoryBrowsing: true,
-        linkSelector: 'a:not([data-no-swup]):not([href^="mailto:"]):not([href^="tel:"]):not([href^="https://"]):not([href^="http://"]):not([href^="//"])',
+        linkSelector: 'a:not([data-no-swup])',
         animationSelector: '[class="mil-main-transition"]'
     };
     const swup = new Swup(options);
@@ -368,7 +368,6 @@ $(function () {
         $('.mil-menu-btn').toggleClass('mil-active');
         $('.mil-menu').toggleClass('mil-active');
         $('.mil-menu-frame').toggleClass('mil-active');
-        $('body').toggleClass('mil-menu-open');
     });
 
     /***************************
@@ -640,27 +639,38 @@ $(function () {
 
     ***************************/
 
+    var menu = ['<div class="mil-custom-dot mil-slide-1"></div>', '<div class="mil-custom-dot mil-slide-2"></div>', '<div class="mil-custom-dot mil-slide-3"></div>', '<div class="mil-custom-dot mil-slide-4"></div>', '<div class="mil-custom-dot mil-slide-5"></div>', '<div class="mil-custom-dot mil-slide-6"></div>', '<div class="mil-custom-dot mil-slide-7"></div>']
     var mySwiper = new Swiper('.mil-reviews-slider', {
         slidesPerView: 1,
-        spaceBetween: 30,
-        speed: 800,
+        spaceBetween: 24,
         loop: true,
+        speed: 700,
         autoplay: {
-            delay: 4000,
+            delay: 3500,
             disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+        },
+        breakpoints: {
+            768: {
+                slidesPerView: 2,
+                spaceBetween: 24,
+            },
+            1024: {
+                slidesPerView: 3,
+                spaceBetween: 30,
+            },
+        },
+        pagination: {
+            el: '.mil-revi-pagination',
+            clickable: true,
+            renderBullet: function (index, className) {
+                return '<span class="' + className + '">' + (menu[index] || '') + '</span>';
+            },
         },
         navigation: {
             nextEl: '.mil-revi-next',
             prevEl: '.mil-revi-prev',
         },
-        breakpoints: {
-            768: {
-                slidesPerView: 2,
-            },
-            992: {
-                slidesPerView: 3,
-            }
-        }
     })
 
     /***************************
@@ -1085,27 +1095,38 @@ $(function () {
 
         ***************************/
 
+        var menu = ['<div class="mil-custom-dot mil-slide-1"></div>', '<div class="mil-custom-dot mil-slide-2"></div>', '<div class="mil-custom-dot mil-slide-3"></div>', '<div class="mil-custom-dot mil-slide-4"></div>', '<div class="mil-custom-dot mil-slide-5"></div>', '<div class="mil-custom-dot mil-slide-6"></div>', '<div class="mil-custom-dot mil-slide-7"></div>']
         var mySwiper = new Swiper('.mil-reviews-slider', {
             slidesPerView: 1,
-            spaceBetween: 30,
-            speed: 800,
+            spaceBetween: 24,
             loop: true,
+            speed: 700,
             autoplay: {
-                delay: 4000,
+                delay: 3500,
                 disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 24,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                },
+            },
+            pagination: {
+                el: '.mil-revi-pagination',
+                clickable: true,
+                renderBullet: function (index, className) {
+                    return '<span class="' + className + '">' + (menu[index] || '') + '</span>';
+                },
             },
             navigation: {
                 nextEl: '.mil-revi-next',
                 prevEl: '.mil-revi-prev',
             },
-            breakpoints: {
-                768: {
-                    slidesPerView: 2,
-                },
-                992: {
-                    slidesPerView: 3,
-                }
-            }
         })
 
         /***************************
@@ -1200,110 +1221,120 @@ $(function () {
 
 });
 
-// Cal.com initialization for Swup
-function initCal() {
-    if (document.getElementById('my-cal-inline-30min')) {
-        // Only initialize if not already loaded in this container
-        if (document.getElementById('my-cal-inline-30min').innerHTML.trim() === '') {
-            (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-            Cal("init", "30min", {origin:"https://app.cal.com"});
+/* -------------------------------------------
+GA4 Conversion & Engagement Event Tracking (No PII)
+------------------------------------------- */
+(function () {
+    if (window.__hdAnalyticsBound) return;
+    window.__hdAnalyticsBound = true;
 
-            Cal.ns["30min"]("inline", {
-                elementOrSelector:"#my-cal-inline-30min",
-                config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
-                calLink: "hey-digital/30min",
-            });
-
-            Cal.ns["30min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+    function track(eventName, params) {
+        if (typeof gtag === 'function') {
+            gtag('event', eventName, params || {});
         }
     }
-}
 
-// Footer social links handler
-function initFooterSocialLinks() {
-    const footerLinks = document.querySelectorAll('footer .external-link');
-    
-    footerLinks.forEach(link => {
-        if (link.dataset.socialBound) return;
-        link.dataset.socialBound = "true";
-        
-        // Remove existing listener by cloning to avoid duplicates
-        const newLink = link.cloneNode(true);
-        link.parentNode.replaceChild(newLink, link);
-        
-        newLink.addEventListener('click', function (e) {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            
-            const url = this.getAttribute('data-url');
-            if (url) {
-                setTimeout(function () {
-                    window.open(url, '_blank', 'noopener,noreferrer');
-                }, 0);
-            }
-            
-            return false;
-        }, true);
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest('a, button');
+        if (!link) return;
+
+        var href = link.getAttribute('href') || '';
+        var trackAttr = link.getAttribute('data-track') || '';
+
+        if (trackAttr === 'whatsapp_click' || href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1) {
+            track('whatsapp_click', { location: window.location.pathname });
+        } else if (href.indexOf('tel:') === 0) {
+            track('phone_click', { location: window.location.pathname });
+        } else if (href.indexOf('mailto:') === 0) {
+            track('email_click', { location: window.location.pathname });
+        } else if (href.indexOf('booking') !== -1 || href.indexOf('cal.com') !== -1) {
+            track('booking_click', { location: window.location.pathname });
+        } else if (link.classList.contains('hd-filter-btn')) {
+            track('portfolio_filter_click', { filter: link.getAttribute('data-filter') || 'all' });
+        } else if (/^project-\d+\.html/.test(href)) {
+            track('project_view', { project_page: href });
+        } else if (/^(service|digital-marketing)/.test(href)) {
+            track('service_view', { service_page: href });
+        } else if (link.target === '_blank' && href.indexOf('http') === 0 && href.indexOf('heydigital.work') === -1) {
+            track('external_project_click', { destination: href.split('?')[0] });
+        }
     });
-}
+})();
 
-// Portfolio filter buttons handler
-function initWe2Filters() {
-    const filterButtons = document.querySelectorAll(".mil-we2-filter-btn");
-    const websitesGrid = document.getElementById("mil-websites-grid");
-    const logosGrid = document.getElementById("mil-logos-grid");
-    const appsGrid = document.getElementById("mil-apps-grid");
-    
-    if (!filterButtons.length) return;
-    
-    filterButtons.forEach(btn => {
-        if (btn.dataset.filterBound) return;
-        btn.dataset.filterBound = "true";
-        
-        btn.addEventListener("click", function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            
-            const targetTab = this.getAttribute("data-show-tab");
-            
-            filterButtons.forEach(b => b.classList.remove("mil-active"));
-            this.classList.add("mil-active");
-            
-            if (targetTab === "websites") {
-                if (websitesGrid) { websitesGrid.style.display = "flex"; websitesGrid.offsetHeight; websitesGrid.style.opacity = "1"; }
-                if (logosGrid) logosGrid.style.display = "none";
-                if (appsGrid) appsGrid.style.display = "none";
-            } else if (targetTab === "logos") {
-                if (websitesGrid) websitesGrid.style.display = "none";
-                if (logosGrid) { logosGrid.style.display = "block"; logosGrid.offsetHeight; logosGrid.style.opacity = "1"; }
-                if (appsGrid) appsGrid.style.display = "none";
-            } else if (targetTab === "soon") {
-                if (websitesGrid) websitesGrid.style.display = "none";
-                if (logosGrid) logosGrid.style.display = "none";
-                if (appsGrid) { appsGrid.style.display = "block"; appsGrid.offsetHeight; appsGrid.style.opacity = "1"; }
-            }
-            
-            // Refresh GSAP/ScrollTrigger
-            if (typeof ScrollTrigger !== 'undefined') {
-                setTimeout(() => {
-                    ScrollTrigger.refresh();
-                }, 100);
-            }
-        });
+/* -------------------------------------------
+Portfolio Shipped Grid: Filter Tabs, Arrows & Drag (Swup-safe)
+------------------------------------------- */
+(function () {
+    if (window.__hdPortfolioBound) return;
+    window.__hdPortfolioBound = true;
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.hd-filter-btn');
+        if (btn) {
+            var bar = document.getElementById('hdFilterBar');
+            var grid = document.getElementById('hdShippedGrid');
+            if (!bar || !grid) return;
+
+            bar.querySelectorAll('.hd-filter-btn').forEach(function (b) {
+                b.classList.remove('is-active');
+                b.setAttribute('aria-pressed', 'false');
+            });
+            btn.classList.add('is-active');
+            btn.setAttribute('aria-pressed', 'true');
+
+            var filter = btn.getAttribute('data-filter');
+            grid.querySelectorAll('.hd-shipped-card').forEach(function (card) {
+                var cat = card.getAttribute('data-cat');
+                var show = (filter === 'all' && cat !== 'logo') || (cat === filter);
+                card.classList.toggle('is-hidden', !show);
+                card.style.display = show ? 'block' : 'none';
+                if (show) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'none';
+                }
+            });
+            grid.scrollTo({ left: 0, behavior: 'smooth' });
+            return;
+        }
+
+        var prev = e.target.closest('#hdPrevSlide');
+        var next = e.target.closest('#hdNextSlide');
+        if (prev || next) {
+            var grid = document.getElementById('hdShippedGrid');
+            if (!grid) return;
+            var step = Math.max(320, grid.clientWidth * 0.55);
+            grid.scrollBy({ left: next ? step : -step, behavior: 'smooth' });
+        }
     });
-}
 
-// Run on initial load
-document.addEventListener("DOMContentLoaded", function() {
-    initCal();
-    initFooterSocialLinks();
-    initWe2Filters();
-});
-
-// Run after Swup content is replaced
-document.addEventListener("swup:contentReplaced", function() {
-    initCal();
-    initFooterSocialLinks();
-    initWe2Filters();
-});
-
+    var isDown = false, startX = 0, scrollLeft = 0, moved = false;
+    document.addEventListener('mousedown', function (e) {
+        var grid = e.target.closest('#hdShippedGrid');
+        if (!grid) return;
+        isDown = true;
+        moved = false;
+        startX = e.pageX - grid.offsetLeft;
+        scrollLeft = grid.scrollLeft;
+        grid.classList.add('is-dragging');
+    });
+    document.addEventListener('mousemove', function (e) {
+        if (!isDown) return;
+        var grid = document.getElementById('hdShippedGrid');
+        if (!grid) return;
+        var x = e.pageX - grid.offsetLeft;
+        if (Math.abs(x - startX) > 6) moved = true;
+        grid.scrollLeft = scrollLeft - (x - startX) * 1.3;
+    });
+    document.addEventListener('mouseup', function () {
+        if (!isDown) return;
+        isDown = false;
+        var grid = document.getElementById('hdShippedGrid');
+        if (grid) grid.classList.remove('is-dragging');
+    });
+    document.addEventListener('click', function (e) {
+        if (moved && e.target.closest('#hdShippedGrid .hd-shipped-card')) {
+            e.preventDefault();
+            moved = false;
+        }
+    }, true);
+})();

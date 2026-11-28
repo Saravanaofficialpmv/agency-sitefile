@@ -66,7 +66,6 @@ cursor
 
 ------------------------------------------- */
 .mil-ball {
-    display: none !important;
     width: 20px;
     height: 20px;
     position: fixed;
@@ -194,14 +193,18 @@ frame
     height: 100%;
 
     @media screen and (max-width: 1200px) {
+        padding: 30px;
+    }
+
+    @media screen and (max-width: 1200px) {
         padding: 0;
-        z-index: 1001;
-        height: 100%;
+        z-index: 999;
+        height: 90px;
     }
 
     & .mil-frame-top {
         @media screen and (max-width: 1200px) {
-            height: 70px;
+            height: 90px;
             background-color: $dt-95;
             border-bottom: solid 1px $lt-10;
             padding: 0 30px;
@@ -356,7 +359,7 @@ menu
         padding: 50px 60px;
 
         @media screen and (max-width: 1200px) {
-            display: none !important;
+            display: none;
         }
 
         & .mil-logo {
@@ -364,6 +367,7 @@ menu
         }
 
         & .mil-menu-btn {
+
             & span,
             & span:after,
             & span:before {
@@ -418,7 +422,6 @@ menu
     &.mil-active {
         opacity: 1;
         pointer-events: all;
-        z-index: 1000; /* Raise above back-to-top FAB (z-index:999) when menu is open */
 
         & .container {
             pointer-events: all;
@@ -671,36 +674,6 @@ banner
         left: 0;
         bottom: calc(100% + 120px);
     }
-
-    @media screen and (max-width: 768px) {
-        height: auto;
-        min-height: 70vh;
-
-        & .container {
-            align-items: center;
-            padding-top: 110px;
-            padding-bottom: 80px;
-        }
-
-        & .mil-banner-content {
-            padding-bottom: 0;
-        }
-    }
-
-    @media screen and (max-aspect-ratio: 12/10) {
-        height: auto !important;
-        min-height: 0 !important;
-
-        & .container {
-            align-items: center !important;
-            padding-top: 150px !important;
-            padding-bottom: 80px !important;
-        }
-
-        & .mil-banner-content {
-            padding-bottom: 0 !important;
-        }
-    }
 }
 
 .mil-inner-banner {
@@ -708,7 +681,7 @@ banner
         padding: 150px 0 0 0;
 
         @media screen and (max-width: 1200px) {
-            padding: 140px 0 0 0;
+            padding: 180px 0 0 0;
         }
     }
 }
@@ -1268,8 +1241,8 @@ services
     padding: 60px 30px;
 
     & p {
-        opacity: 1;
-        transform: translateY(0);
+        opacity: 0;
+        transform: translateY(10px);
         overflow: hidden;
         display: -webkit-box;
         -webkit-line-clamp: 3;
@@ -1995,16 +1968,6 @@ footer
     }
 }
 
-footer {
-    & p {
-        line-height: 1.75 !important;
-    }
-
-    & .row .row .mil-mb-60:first-child p span.mil-no-wrap {
-        white-space: normal !important;
-    }
-}
-
 .mil-subscribe-form {
     position: relative;
     height: 70px;
@@ -2650,311 +2613,4 @@ html.is-animating {
         opacity: 0;
         transition-delay: .3s;
     }
-}
-
-/* -------------------------------------------
-
-Stats Layout Overrides
-
-------------------------------------------- */
-.mil-stats-horizontal {
-    display: flex;
-    flex-direction: row;        
-    justify-content: flex-start;
-    gap: 50px;
-    align-items: flex-start;
-    flex-wrap: wrap; 
-    margin-top: 20px;
-}
-
-.mil-stat-item-horizontal {
-    & h2 {
-        font-size: 2.5rem; 
-        font-weight: 800;
-        color: #000;
-        margin-bottom: 5px;
-        line-height: 1;
-        display: inline-block;
-    }
-    
-    & span {
-        font-size: 1rem;
-        color: #000;
-        font-weight: 600;
-        display: block;
-        margin-top: 5px;
-        opacity: 0.7;
-    }
-}
-
-.about-text-bold {
-    font-size: 28px;        
-    line-height: 1.3;
-    font-weight: 700;
-    color: #000;
-    display: block;
-}
-
-/* Mobile spacing and layout optimizations for cards/sections */
-@media screen and (max-width: 768px) {
-  .mil-p-120-120 {
-    padding-top: 60px !important;
-    padding-bottom: 60px !important;
-  }
-  .mil-p-120-90 {
-    padding-top: 60px !important;
-    padding-bottom: 40px !important;
-  }
-  .mil-p-0-120 {
-    padding-bottom: 60px !important;
-  }
-  .mil-p-120-60 {
-    padding-top: 60px !important;
-    padding-bottom: 30px !important;
-  }
-  .mil-service-card-sm {
-    padding: 30px 20px !important;
-  }
-  .mil-why-card {
-    padding: 25px !important;
-    min-height: 280px !important;
-  }
-  .mil-review-card {
-    padding: 25px !important;
-    min-height: 280px !important;
-  }
-  .mil-portfolio-item .mil-cover-frame.mil-vert {
-    padding-bottom: 100% !important;
-  }
-  .mil-portfolio-item .mil-cover-frame.mil-hori {
-    padding-bottom: 55% !important;
-  }
-}
-
-/* Site-wide smooth scroll & anchor top offsets (BUG-012) */
-html {
-  scroll-behavior: smooth;
-}
-#booking-widget, #services, #service {
-  scroll-margin-top: 110px;
-}
-
-
-
-/* Improve Menu Toggle Close Affordance & Active Highlights (BUG-010) */
-.mil-menu-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: transparent;
-  display: flex !important;
-  justify-content: center;
-  align-items: center;
-  transition: all 0.4s cubic-bezier(0, 0, 0.3642, 1);
-}
-.mil-menu-btn:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-/* If normal menu button is on light background frame-top */
-.mil-frame-top:not(.mil-active) .mil-menu-btn:hover {
-  background-color: rgba(0, 0, 0, 0.05);
-}
-.mil-menu-btn.mil-active {
-  background-color: #ffb700 !important;
-  box-shadow: 0 4px 15px rgba(255, 183, 0, 0.35);
-}
-.mil-menu-btn.mil-active span,
-.mil-menu-btn.mil-active span:before,
-.mil-menu-btn.mil-active span:after {
-  background-color: #000000 !important;
-}
-
-/* Hide back-to-top FAB when mobile sidebar menu is open (prevents click blocking) */
-body.mil-menu-open .mil-frame-bottom .mil-back-to-top {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  visibility: hidden !important;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
-}
-
-/* Back-to-top: single circular arrow FAB anchored to bottom-right of screen */
-.mil-frame-bottom .mil-back-to-top {
-  position: fixed !important;
-  bottom: 40px !important;
-  right: 40px !important;
-  left: auto !important;
-  transform: none !important;
-  width: 44px !important;
-  height: 44px !important;
-  z-index: 999;
-  pointer-events: all !important;
-}
-.mil-frame-bottom .mil-back-to-top a {
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  width: 44px !important;
-  height: 44px !important;
-  padding: 0 !important;
-}
-.mil-frame-bottom .mil-back-to-top a span {
-  display: none !important;
-}
-.mil-frame-bottom .mil-back-to-top a svg {
-  margin: 0 !important;
-  transform: rotate(-90deg) !important;
-}
-@media screen and (max-width: 1200px) {
-  .mil-frame .mil-frame-bottom {
-    display: block !important;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: auto;
-    pointer-events: none;
-  }
-  .mil-frame .mil-frame-bottom .mil-current-page {
-    display: none !important;
-  }
-  .mil-frame .mil-frame-bottom .mil-back-to-top {
-    bottom: 30px !important;
-    right: 30px !important;
-    left: auto !important;
-    transform: none !important;
-  }
-}
-
-/* -------------------------------------------
-
-Premium CTA Section & Social button styles (BUG-013 Swup Style Load Fix)
-
-------------------------------------------- */
-.mil-premium-cta-section {
-  background: linear-gradient(105deg, #111111 0%, #1e1e1e 100%);
-  color: #fff !important;
-  padding: 120px 0 100px 0;
-  font-family: 'Outfit', 'Inter', sans-serif;
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-}
-.mil-cta-label {
-  font-family: monospace;
-  font-size: 13px;
-  letter-spacing: 3px;
-  color: rgba(255, 255, 255, 0.7);
-  text-transform: uppercase;
-  margin-bottom: 40px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 500;
-}
-.mil-cta-label span {
-  color: #fff;
-  font-weight: bold;
-}
-.mil-cta-heading {
-  font-size: 96px;
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -3px;
-  margin-bottom: 80px;
-  color: #fff;
-}
-.mil-cta-heading span.mil-orange-highlight {
-  color: #ffb700 !important;
-}
-@media (max-width: 991px) {
-  .mil-cta-heading {
-    font-size: 52px;
-    letter-spacing: -1.5px;
-    margin-bottom: 50px;
-    line-height: 1.0;
-  }
-  .mil-premium-cta-section {
-    padding: 80px 0 60px 0;
-  }
-}
-@media screen and (max-width: 1200px) {
-  .mil-contact-section {
-    padding-top: 140px !important;
-  }
-}
-.mil-cta-divider {
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  margin-bottom: 60px;
-}
-.mil-cta-col {
-  margin-bottom: 40px;
-}
-.mil-cta-col-title {
-  font-family: monospace;
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: rgba(255, 255, 255, 0.6);
-  text-transform: uppercase;
-  margin-bottom: 20px;
-  display: block;
-}
-.mil-cta-link {
-  font-size: 32px;
-  font-weight: 700;
-  color: #fff !important;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 15px;
-  transition: all 0.3s ease;
-  position: relative;
-}
-.mil-cta-link span {
-  font-size: 24px;
-  transition: transform 0.3s ease;
-}
-.mil-cta-link:hover {
-  color: #ffb700 !important;
-}
-.mil-cta-link:hover span {
-  transform: translate(3px, -3px);
-  color: #ffb700 !important;
-}
-.mil-underline-link {
-  border-bottom: 2px solid #fff;
-  padding-bottom: 2px;
-}
-.mil-underline-link:hover {
-  border-bottom-color: #ffb700;
-}
-@media (max-width: 991px) {
-  .mil-cta-link {
-    font-size: 24px;
-  }
-  .mil-cta-link span {
-    font-size: 18px;
-  }
-}
-.mil-cta-subtext {
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.7);
-  line-height: 1.5;
-  margin: 0;
-}
-.mil-cta-subtext a {
-  color: #fff !important;
-  text-decoration: underline;
-  font-weight: 600;
-}
-.mil-cta-subtext a:hover {
-  color: #ffb700 !important;
-}
-.mil-social-btn-round {
-  transition: all 0.3s ease;
-}
-.mil-social-btn-round:hover {
-  background: #ffb700;
-  color: #000 !important;
-  border-color: #ffb700 !important;
 }

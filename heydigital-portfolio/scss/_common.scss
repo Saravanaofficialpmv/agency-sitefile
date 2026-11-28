@@ -27,24 +27,6 @@ body {
     }
 }
 
-a,
-button,
-select,
-input,
-textarea,
-[role="button"],
-.mil-accordion-menu,
-.mil-menu-btn,
-.mil-link,
-.mil-button,
-.mil-slider-arrow,
-.mil-prev,
-.mil-revi-next,
-.mil-revi-prev,
-.swiper-slide {
-    cursor: pointer;
-}
-
 *::selection {
     color: inherit;
     background-color: transparent;
