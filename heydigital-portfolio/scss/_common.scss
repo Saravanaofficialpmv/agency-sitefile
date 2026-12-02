@@ -283,7 +283,7 @@ a {
 }
 
 .mil-light-soft {
-    color: $lt-40;
+    color: #A1A1AA;
 }
 
 .mil-dark-soft {
@@ -360,7 +360,7 @@ a {
 .mil-divider {
     width: 100%;
     height: 1px;
-    background-color: $lt-10;
+    background-color: #262626;
 }
 
 .mil-img-frame {
@@ -662,7 +662,7 @@ breadcrumbs
 
     &.mil-light {
         &:before {
-            background-color: $lt-10;
+            background-color: #262626;
         }
 
         & li {

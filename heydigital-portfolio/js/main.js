@@ -38,9 +38,10 @@ $(function () {
 
     ***************************/
 
-    var accent = 'rgba(255, 152, 0, 1)';
-    var dark = '#000';
-    var light = '#fff';
+    var brandColors = (window.HEY_LABS_BRAND && window.HEY_LABS_BRAND.colors) || {};
+    var accent = brandColors.accentOrange || '#F97316';
+    var dark = brandColors.primaryBlack || '#0B0B0B';
+    var light = brandColors.primaryWhite || '#FFFFFF';
 
     /***************************
 
@@ -56,13 +57,13 @@ $(function () {
 
     timeline.fromTo(
         ".mil-animation-1 .mil-h3", {
-            y: "30px",
-            opacity: 0
-        }, {
-            y: "0px",
-            opacity: 1,
-            stagger: 0.4
-        },
+        y: "30px",
+        opacity: 0
+    }, {
+        y: "0px",
+        opacity: 1,
+        stagger: 0.4
+    },
     );
 
     timeline.to(".mil-animation-1 .mil-h3", {
@@ -629,7 +630,7 @@ $(function () {
             "zoom",
             "fullScreen",
             "close"
-          ],
+        ],
         loop: false,
         protect: true
     });
@@ -1081,11 +1082,11 @@ $(function () {
         ***************************/
         $('[data-fancybox="gallery"]').fancybox({
             buttons: [
-            "slideShow",
-            "zoom",
-            "fullScreen",
-            "close"
-          ],
+                "slideShow",
+                "zoom",
+                "fullScreen",
+                "close"
+            ],
             loop: false,
             protect: true
         });
@@ -1256,7 +1257,7 @@ GA4 Conversion & Engagement Event Tracking (No PII)
             track('project_view', { project_page: href });
         } else if (/^(service|digital-marketing)/.test(href)) {
             track('service_view', { service_page: href });
-        } else if (link.target === '_blank' && href.indexOf('http') === 0 && href.indexOf('heydigital.work') === -1) {
+        } else if (link.target === '_blank' && href.indexOf('http') === 0 && href.indexOf((window.HEY_LABS_BRAND && window.HEY_LABS_BRAND.domainHost) || 'heydigital.work') === -1) {
             track('external_project_click', { destination: href.split('?')[0] });
         }
     });
@@ -1371,11 +1372,12 @@ Re-init Cal.com inline embed after Swup navigation
 document.addEventListener('swup:contentReplaced', function () {
     var calEl = document.getElementById('my-cal-inline-30min');
     if (calEl && typeof window.Cal === 'function' && window.Cal.ns && window.Cal.ns['30min']) {
+        var calSlug = (window.HEY_LABS_BRAND && window.HEY_LABS_BRAND.calLink) || 'hey-labs/30min';
         calEl.innerHTML = '';
         window.Cal.ns['30min']('inline', {
             elementOrSelector: '#my-cal-inline-30min',
             config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' },
-            calLink: 'hey-digital/30min'
+            calLink: calSlug
         });
     }
 });

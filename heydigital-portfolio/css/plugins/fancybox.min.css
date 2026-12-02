@@ -380,7 +380,7 @@ body.compensate-for-scrollbar {
 }
 
 .fancybox-progress {
-    background: rgba(255, 152, 0, 1);
+    background: #F97316;
     height: 4px;
     left: 0;
     position: absolute;
